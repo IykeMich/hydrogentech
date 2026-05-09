@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fafaf9;
+  --surface: #f4f4f2;
+  --foreground: #0a0a0b;
+  --muted: #6b6b6e;
+  --muted-strong: #3a3a3d;
+  --border: #e5e5e2;
+  --border-strong: #d0d0cc;
+  --accent: #1f1f22;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #08080a;
+    --surface: #101013;
+    --foreground: #f4f4f2;
+    --muted: #86868a;
+    --muted-strong: #b4b4b8;
+    --border: #1c1c20;
+    --border-strong: #2a2a2f;
+    --accent: #f4f4f2;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-strong: var(--muted-strong);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-instrument-serif);
+
+  --ease-out-quart: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+  letter-spacing: -0.011em;
+}
+
+::selection {
+  background: var(--foreground);
+  color: var(--background);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
