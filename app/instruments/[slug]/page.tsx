@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { PageHeader } from "../../_components/primitives/page-header";
 import { Reveal, RevealItem } from "../../_components/primitives/reveal";
 import { Eyebrow } from "../../_components/primitives/eyebrow";
+import { BreadcrumbLD, SoftwareApplicationLD } from "../../_components/seo/json-ld";
 import { getAllInstrumentSlugs, getInstrument, instruments } from "@/lib/instruments-data";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -16,9 +17,23 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const inst = getInstrument(slug);
   if (!inst) return { title: "Instrument — Hydrogen Technologies" };
+  const path = `/instruments/${slug}`;
   return {
     title: `${inst.name} — Hydrogen Technologies`,
     description: inst.oneLiner,
+    alternates: { canonical: path },
+    openGraph: {
+      title: `${inst.name} — Hydrogen Technologies`,
+      description: inst.oneLiner,
+      url: path,
+      type: "article",
+      authors: ["Hydrogen Technologies"],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${inst.name} — Hydrogen Technologies`,
+      description: inst.oneLiner,
+    },
   };
 }
 
@@ -28,9 +43,23 @@ export default async function InstrumentPage({ params }: Params) {
   if (!inst) notFound();
 
   const others = instruments.filter((i) => i.slug !== inst.slug);
+  const path = `/instruments/${slug}`;
 
   return (
     <>
+      <SoftwareApplicationLD
+        name={inst.name}
+        description={inst.longSummary}
+        path={path}
+        version={inst.version}
+      />
+      <BreadcrumbLD
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Instruments", path: "/instruments" },
+          { name: inst.name, path },
+        ]}
+      />
       <PageHeader
         eyebrow={`${inst.code} / Instrument`}
         title={inst.name}

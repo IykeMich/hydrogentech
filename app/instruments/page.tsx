@@ -8,6 +8,14 @@ export const metadata: Metadata = {
   title: "Instruments — Hydrogen Technologies",
   description:
     "Instruments engineered in the field, offered to a small number of organisations whose problems resemble ours.",
+  alternates: { canonical: "/instruments" },
+  openGraph: {
+    title: "Instruments — Hydrogen Technologies",
+    description:
+      "Instruments engineered in the field, offered by request.",
+    url: "/instruments",
+    type: "website",
+  },
 };
 
 export default function InstrumentsIndex() {

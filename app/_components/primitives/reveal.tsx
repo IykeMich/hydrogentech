@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 
 type RevealProps = {
   children: ReactNode;
-  as?: "div" | "section" | "header" | "article" | "li" | "ul" | "p" | "span";
+  as?: "div" | "section" | "header" | "article" | "li" | "ul" | "ol" | "nav" | "p" | "span";
   delay?: number;
   stagger?: number;
   y?: number;

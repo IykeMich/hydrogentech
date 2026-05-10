@@ -27,6 +27,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/approach" className="transition-opacity hover:opacity-60">
+                  Approach
+                </Link>
+              </li>
+              <li>
                 <Link href="/work" className="transition-opacity hover:opacity-60">
                   Selected work
                 </Link>
@@ -35,6 +40,16 @@ export function Footer() {
                 <Link href="/instruments" className="transition-opacity hover:opacity-60">
                   Instruments
                 </Link>
+              </li>
+              <li>
+                <Link href="/journal" className="transition-opacity hover:opacity-60">
+                  Journal
+                </Link>
+              </li>
+              <li>
+                <a href="/journal/rss.xml" className="transition-opacity hover:opacity-60">
+                  RSS
+                </a>
               </li>
               <li>
                 <Link href="/about" className="transition-opacity hover:opacity-60">
@@ -54,7 +69,7 @@ export function Footer() {
                   studio@hydrogen.technology
                 </a>
               </li>
-              <li className="text-muted">London · New York · Lagos · Singapore</li>
+              <li className="text-muted">Lagos · London · New York · Singapore</li>
             </ul>
           </div>
         </div>

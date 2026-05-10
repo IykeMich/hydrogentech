@@ -9,6 +9,14 @@ export const metadata: Metadata = {
   title: "Capabilities — Hydrogen Technologies",
   description:
     "Six engineering practices composed deliberately. The capabilities of Hydrogen Technologies.",
+  alternates: { canonical: "/capabilities" },
+  openGraph: {
+    title: "Capabilities — Hydrogen Technologies",
+    description:
+      "Six engineering practices composed deliberately.",
+    url: "/capabilities",
+    type: "website",
+  },
 };
 
 export default function CapabilitiesPage() {

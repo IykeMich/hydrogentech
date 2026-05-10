@@ -61,9 +61,9 @@ export function Contact() {
                 Studios
               </p>
               <ul className="mt-4 space-y-1.5 text-sm text-foreground">
+                <li>Lagos</li>
                 <li>London</li>
                 <li>New York</li>
-                <li>Lagos</li>
                 <li>Singapore</li>
               </ul>
             </RevealItem>
@@ -100,7 +100,10 @@ function EmailLink() {
         {EMAIL}
         <span className="absolute -bottom-1 left-0 h-px w-full origin-right scale-x-0 bg-foreground transition-transform duration-700 ease-[var(--ease-out-quart)] group-hover:origin-left group-hover:scale-x-100" />
       </span>
-      <span className="mt-3 block font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+      <span
+        aria-live="polite"
+        className="mt-3 block font-mono text-[11px] uppercase tracking-[0.18em] text-muted"
+      >
         <motion.span
           key={copied ? "copied" : "default"}
           initial={{ opacity: 0, y: 4 }}

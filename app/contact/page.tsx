@@ -8,12 +8,20 @@ export const metadata: Metadata = {
   title: "Contact — Hydrogen Technologies",
   description:
     "We work with a small number of organisations each year. Begin a conversation with Hydrogen Technologies.",
+  alternates: { canonical: "/contact" },
+  openGraph: {
+    title: "Contact — Hydrogen Technologies",
+    description:
+      "Begin a conversation with Hydrogen Technologies.",
+    url: "/contact",
+    type: "website",
+  },
 };
 
 const studios = [
-  { city: "London", role: "Headquarters" },
+  { city: "Lagos", role: "Headquarters" },
+  { city: "London", role: "Studio" },
   { city: "New York", role: "Studio" },
-  { city: "Lagos", role: "Studio" },
   { city: "Singapore", role: "Studio" },
 ];
 

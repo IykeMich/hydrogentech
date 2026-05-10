@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Eyebrow } from "../../_components/primitives/eyebrow";
 import { Reveal, RevealItem } from "../../_components/primitives/reveal";
+import { ArticleLD, BreadcrumbLD } from "../../_components/seo/json-ld";
 import { getAllWorkSlugs, getWork } from "@/lib/work-data";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -15,9 +16,26 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const entry = getWork(slug);
   if (!entry) return { title: "Work — Hydrogen Technologies" };
+  const path = `/work/${slug}`;
+  const year = entry.year.match(/\d{4}/)?.[0];
   return {
     title: `${entry.codename} — Hydrogen Technologies`,
     description: entry.summary,
+    alternates: { canonical: path },
+    openGraph: {
+      title: `${entry.codename} — Hydrogen Technologies`,
+      description: entry.summary,
+      url: path,
+      type: "article",
+      publishedTime: year ? `${year}-01-01T00:00:00.000Z` : undefined,
+      authors: ["Hydrogen Technologies"],
+      section: entry.sector,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${entry.codename} — Hydrogen Technologies`,
+      description: entry.summary,
+    },
   };
 }
 
@@ -26,8 +44,23 @@ export default async function WorkPage({ params }: Params) {
   const entry = getWork(slug);
   if (!entry) notFound();
 
+  const path = `/work/${slug}`;
+
   return (
     <article className="relative">
+      <ArticleLD
+        headline={`${entry.codename} — ${entry.summary}`}
+        description={entry.longSummary}
+        path={path}
+        publishedYear={entry.year}
+      />
+      <BreadcrumbLD
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Selected Work", path: "/work" },
+          { name: entry.codename, path },
+        ]}
+      />
       <header className="border-b border-border">
         <div className="mx-auto w-full max-w-[1400px] px-6 pb-16 pt-32 sm:px-10 md:pb-24 md:pt-44 lg:px-16">
           <Reveal>

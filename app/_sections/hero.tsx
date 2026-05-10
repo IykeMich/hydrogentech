@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
+import { AmbientGrid } from "../_components/canvas/ambient-grid";
 
 const headlineLines = [
   ["We", "engineer", "systems"],
@@ -31,6 +32,7 @@ export function Hero() {
         className="pointer-events-none absolute inset-0 -z-10"
       >
         <GridField />
+        {reduced ? null : <AmbientGrid />}
       </motion.div>
 
       <div className="mx-auto w-full max-w-[1400px] px-6 sm:px-10 lg:px-16">

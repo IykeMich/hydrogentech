@@ -1,0 +1,79 @@
+import { Lede } from "@/app/_components/journal/lede";
+import { PullQuote } from "@/app/_components/journal/pull-quote";
+
+<Lede>
+The conversation about applied AI has, for the last several years, been overwhelmingly about models. Which model. How big. How recent. How fine-tuned. The conversation about evaluation has been considerably quieter, and that asymmetry is, in our view, the single largest reason production AI systems are still — in 2026 — disproportionately likely to be quietly broken.
+</Lede>
+
+A model is a commodity. The frontier moves every few months, and in the long arc of any production system, the model you ship with will not be the model you run with. In every engagement of ours that has touched applied AI seriously, we have replaced the underlying model at least once during the engagement, and usually more than once. It is the second-most-common change we make, after data.
+
+The thing that does not get replaced — the thing that is, in our experience, the actual moat — is the surrounding system that knows when the model is wrong. The retrieval, the evaluation, the citation chain, the audit trail, the operator interface, the rollback path. These are the slow, patient artefacts of the work. They are what separates an AI demo from an AI system.
+
+We call this surrounding system *the evaluation discipline*. This essay is about why it matters more than the model, what it actually consists of, and why it is so often skipped.
+
+## The shape of an unevaluated system
+
+We have walked into more than one organisation that had thirty-seven internal LLM tools and zero evaluation harnesses. The pattern is so consistent that it is almost a stage of grief.
+
+A capable team builds a prompt that produces impressive output on a handful of examples. The output is shared internally; people are excited. The team builds a small interface around it. The interface is shared more widely. Within months, the prompt has been adopted by several internal users with adjacent but not identical use-cases. Each adopts the prompt slightly differently. Each gets slightly different output.
+
+Nobody has measured anything. There is no baseline. There is no continuous test of whether the prompt still works, whether the model has drifted, whether a small upstream change in retrieval has quietly broken something downstream. The system is *operating on faith*, and the faith is held by people who have not looked at it carefully in some time.
+
+This is the unevaluated system. It is recognisable across organisations. The defects emerge gradually and are usually attributed to something other than the system itself — *the model regressed; the data is stale; the user prompt was unusual.* These are sometimes correct attributions. They are also sometimes the system telling you it has been broken for two months and nobody noticed.
+
+## What evaluation is — and is not
+
+Evaluation is not testing in the conventional sense. A test asserts that a specific input produces a specific output. An evaluation asserts that, *across a representative distribution of inputs*, the system's outputs satisfy a set of properties — often imperfectly, often probabilistically, always continuously.
+
+A working evaluation system has at least four parts:
+
+- **A representative dataset** that reflects the actual distribution of inputs your system sees in production. Not the inputs the team imagined; the inputs users actually send. This dataset is curated continuously and is typically the slowest-moving artefact in the system.
+- **A property language** for expressing what good output means. *Did the answer cite a real document? Did the citation appear in the source? Did the answer change a number that should not have changed? Did the model decline to answer when it should have?* The property language is domain-specific, authored by people who understand the domain, and is the most contested artefact in any evaluation system.
+- **An evaluation pipeline** that runs the properties against the dataset on every consequential change. *Every model change, every prompt change, every retrieval change, every tool-set change.* The pipeline is treated as a first-class engineering artefact: it has owners, it has uptime, it has its own SLOs.
+- **A promotion gate** that decides whether a change is allowed into production. The gate is rarely binary; it is usually a small dashboard that the engineering lead reads before they merge. But the gate is the thing that makes the rest of the system load-bearing. Without it, the evaluation is observational; with it, the evaluation is structural.
+
+If any of these four parts is missing, the evaluation is, in our experience, eventually overwritten by the social pressure to ship. The four parts are mutually load-bearing.
+
+<PullQuote>
+The model is the part of the system most engineers want to talk about. It is also the part that, given a reasonable evaluation discipline, becomes the easiest part to replace.
+</PullQuote>
+
+## Why citation chains matter more than they should
+
+In our work on applied AI in regulated industries, the single most useful concept we have introduced is the *citation chain*. The citation chain is the requirement that every consequential output of the system carry a verifiable trail of evidence — *this answer is supported by these documents, retrieved by this query, paraphrased through this prompt, by this model, on this date*.
+
+Citation chains do three things. They make the system *auditable* — a regulator, a compliance team, or a careful user can verify, after the fact, why the system said what it said. They make the system *correctable* — if the answer is wrong, the chain points directly at the link that broke. And, less obviously, they make the system *honest* — outputs that cannot be supported by a citation chain are treated differently from outputs that can be, and the difference is visible to the user.
+
+We treat citation chains as a non-negotiable property of any production AI system that informs consequential decisions. The cost of building them is small relative to the cost of operating without them. The discipline they create — the requirement to ground every claim in retrievable evidence — propagates through the rest of the system in ways that are hard to overstate.
+
+## The illusion of qualitative review
+
+A common alternative to systematic evaluation is qualitative review: a senior person spends a few hours each week looking at sampled outputs and forming an impression. We have nothing against qualitative review; we have run it on every engagement we have done. It is necessary, and it is also insufficient.
+
+The reason it is insufficient is that the things that go wrong in a production AI system are usually not the things a qualitative reviewer is set up to notice. The reviewer notices outputs that look strange. The system more often produces outputs that look fine but are wrong in subtle ways — a misattributed quote, a transposed number, a confident assertion that contradicts a document the system did not retrieve.
+
+Qualitative review catches the embarrassing failures. Systematic evaluation catches the consequential ones. Both are necessary; only one is scalable.
+
+## The promotion gate is the discipline
+
+If we had to pick a single concrete practice that distinguishes production AI systems we trust from those we do not, it would be the existence of a promotion gate. *No change reaches production until the evaluation has run, the evaluation has not regressed beyond the agreed thresholds, and the engineering lead has signed.*
+
+This sounds bureaucratic. It is not. It is the smallest viable structure that prevents a frontier-model swap, an unintended prompt edit, or a retrieval index drift from silently degrading the system. The gate takes minutes to clear in the steady state and hours to clear when something interesting is happening — and the latter is exactly when you want it to take hours.
+
+Most of the AI systems we have inherited did not have a promotion gate. Most of them were degrading in measurable ways that nobody had measured.
+
+## A note on cost
+
+The recurring objection to evaluation discipline is its cost. Building the dataset is expensive. Authoring the properties is expensive. Running the pipeline is expensive. The promotion gate slows things down.
+
+We do not dispute any of this. We dispute the framing. The cost of evaluation is paid in known quantities, on a known schedule, by people who chose to be there. The cost of *not* evaluating is paid in unknown quantities, on an unknown schedule, by people who did not choose to be there — usually the operators, the analysts, the customers, the regulators. The first cost is uncomfortable. The second is far worse, and it compounds.
+
+In every engagement we have run, the evaluation discipline has, within twelve months, paid for itself in incidents avoided. We do not consider this a quantitative claim; we consider it the structural fact of the field.
+
+## Closing
+
+The thing that distinguishes a production AI system from a clever demo is not the model. It is the discipline of evaluation surrounding the model — the dataset, the properties, the pipeline, the gate, the citation chain, the audit trail.
+
+This discipline is not glamorous. It is not what gets reported in launch announcements. It is, however, the load-bearing part of every AI system we trust, and we have come to think that any organisation that intends to use AI in production needs to build it before — not after — the system is consequential.
+
+If we had to summarise our position in one sentence, it would be this: *the model is the easiest part to replace; the evaluation is the hardest part to build; and almost everyone is investing in the wrong one.*

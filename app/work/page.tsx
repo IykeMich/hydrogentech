@@ -8,6 +8,14 @@ export const metadata: Metadata = {
   title: "Selected Work — Hydrogen Technologies",
   description:
     "A small number of consequential systems, engineered for the long arc. Selected case studies from Hydrogen Technologies.",
+  alternates: { canonical: "/work" },
+  openGraph: {
+    title: "Selected Work — Hydrogen Technologies",
+    description:
+      "Selected case studies from Hydrogen Technologies.",
+    url: "/work",
+    type: "website",
+  },
 };
 
 export default function WorkIndex() {

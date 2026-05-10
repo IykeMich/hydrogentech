@@ -8,6 +8,14 @@ export const metadata: Metadata = {
   title: "About — Hydrogen Technologies",
   description:
     "Built by engineers, philosophers, and architects of intelligent systems. About Hydrogen Technologies.",
+  alternates: { canonical: "/about" },
+  openGraph: {
+    title: "About — Hydrogen Technologies",
+    description:
+      "A small studio of engineers, philosophers, and architects of intelligent systems.",
+    url: "/about",
+    type: "website",
+  },
 };
 
 const principles = [
@@ -34,14 +42,14 @@ const principles = [
 ];
 
 const studios = [
-  { city: "London", role: "Studio · Headquarters", lines: ["44 Hatton Garden", "London EC1N 8ER"] },
+  { city: "Lagos", role: "Studio · Headquarters", lines: ["12 Akin Adesola", "Victoria Island, Lagos"] },
+  { city: "London", role: "Studio", lines: ["44 Hatton Garden", "London EC1N 8ER"] },
   { city: "New York", role: "Studio", lines: ["Tribeca", "New York, NY"] },
-  { city: "Lagos", role: "Studio", lines: ["Victoria Island", "Lagos"] },
   { city: "Singapore", role: "Studio", lines: ["Tanjong Pagar", "Singapore"] },
 ];
 
 const stats = [
-  { label: "Founded", value: "2026" },
+  { label: "Founded", value: "2023" },
   { label: "Practices", value: "06" },
   { label: "Systems deployed", value: "47" },
   { label: "Continents", value: "04" },
@@ -55,8 +63,8 @@ export default function AboutPage() {
         title="Built by engineers, philosophers, and architects of intelligent systems."
         intro="Hydrogen Technologies is a small studio. We work with a deliberate number of organisations each year, on problems where the answer is not obvious and the stakes are not theoretical."
         meta={[
-          { label: "Founded", value: "2026" },
-          { label: "Studios", value: "London · New York · Lagos · Singapore" },
+          { label: "Founded", value: "2023" },
+          { label: "Studios", value: "Lagos · London · New York · Singapore" },
         ]}
       />
 
